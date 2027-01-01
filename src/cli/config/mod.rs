@@ -11,6 +11,7 @@ use crate::{
     prof::{AllProfiles, TraverseDupPolicy},
 };
 
+pub mod check;
 pub mod col;
 pub mod load_env;
 pub mod load_prof;

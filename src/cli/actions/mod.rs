@@ -34,6 +34,7 @@ impl Cli {
             self.dry_run,
         )?;
         let ctx = CliContext::new(&self.home, &self.root, &self.profile, &self.exclude, prompt)?;
+        ctx.checks()?;
 
         match self.cmd {
             CliCmd::List { .. }
