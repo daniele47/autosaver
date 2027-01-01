@@ -7,6 +7,7 @@ All notable changes to this project will be documented here
 ### Patches
 
 - clear search now skips duplicates that can come to be through symlinks
+- more powerful clear command, now handles untracked symlinks better
 
 ## v2.18.1
 

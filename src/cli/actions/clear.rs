@@ -1,4 +1,4 @@
-use std::collections::{BTreeSet, HashSet};
+use std::collections::HashSet;
 
 use indexmap::{IndexMap, map::Entry};
 
@@ -16,15 +16,17 @@ fn resolve<'a>(
     relpaths: impl Iterator<Item = (&'a RelPathStr, bool)>,
     dir: &AbsPathStr,
     entries: &mut IndexMap<AbsPathStr, bool>,
+    canon_paths: &mut HashSet<AbsPathStr>,
 ) -> anyhow::Result<()> {
     for (path, ignored) in relpaths {
         for p in path.to_abs(dir)?.all_files_ord()? {
-            let p = if p.is_file() {
+            let canon = if p.is_file() {
                 p.canonicalize()?
             } else {
                 continue;
             };
-            match entries.entry(p) {
+            canon_paths.insert(p);
+            match entries.entry(canon) {
                 Entry::Occupied(mut e) => {
                     e.insert(*e.get() || ignored);
                 }
@@ -45,6 +47,7 @@ impl Cli {
                 let backup_dir = &ctx.paths[&Paths::Backup];
                 let root_dir = &ctx.paths[&Paths::Root];
                 let mut entries = IndexMap::new();
+                let mut paths = HashSet::new();
                 let mut found_files = HashSet::new();
 
                 // traverse all leaf profiles
@@ -60,13 +63,12 @@ impl Cli {
                                     .entries
                                     .iter()
                                     .map(|e| (&e.path, e.policy == ModulePolicy::Exclude));
-                                resolve(relpaths, &this_backup_dir, &mut entries)?;
+                                resolve(relpaths, &this_backup_dir, &mut entries, &mut paths)?;
                             }
                             ProfileKind::Runner(runner) => {
                                 let this_runner_dir = run_dir.join(ctx.item.id_or(ctx.name))?;
                                 let relpaths = runner.entries.iter().map(|e| (&e.path, false));
-
-                                resolve(relpaths, &this_runner_dir, &mut entries)?;
+                                resolve(relpaths, &this_runner_dir, &mut entries, &mut paths)?;
                             }
                             _ => {}
                         }
@@ -125,19 +127,27 @@ impl Cli {
                 }
 
                 // find invalid symlink files
-                let mut files = BTreeSet::new();
-
+                let mut files = vec![];
                 for dir in [run_dir, backup_dir].iter().filter(|d| d.is_dir()) {
                     dir.find(|ctx| {
-                        if !ctx.path.path().exists()
-                            && ctx.entry.file_type().is_ok_and(|f| f.is_symlink())
-                        {
-                            files.insert(ctx.path);
+                        if ctx.entry.file_type().is_ok_and(|f| f.is_symlink()) {
+                            if let Ok(metadata) = ctx.path.path().metadata() {
+                                if metadata.is_file() {
+                                    if paths.contains(&ctx.path) {
+                                        return Ok(true);
+                                    }
+                                } else if metadata.is_dir() {
+                                    if paths.iter().any(|p| p.path().starts_with(ctx.path.path())) {
+                                        return Ok(true);
+                                    }
+                                }
+                            }
+                            files.push(ctx.path);
                         }
                         Ok(true)
                     })?;
                 }
-
+                files.sort_by_key(|p| std::cmp::Reverse(p.path().components().count()));
                 for file in files {
                     let relpath = file.to_rel(root_dir)?;
                     Self::output_path(&relpath, ctx.col.output_path);
