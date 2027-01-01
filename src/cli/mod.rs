@@ -20,20 +20,22 @@ pub struct Cli {
 
     /// Specify which profile to use
     #[arg(
-        short = 'p',
+        short = 'P',
         long,
         env = "AUTOSAVER_PROFILE",
         value_delimiter = ' ',
-        help_heading = "Profile Options"
+        help_heading = "Profile Options",
+        global = true
     )]
     pub profile: Vec<RelPathStr>,
 
     /// Specify profiles to exclude
     #[arg(
-        short = 'e',
+        short = 'E',
         long,
         value_name = "PROFILE",
-        help_heading = "Profile Options"
+        help_heading = "Profile Options",
+        global = true
     )]
     pub exclude: Vec<RelPathStr>,
 
@@ -42,7 +44,8 @@ pub struct Cli {
         short = 'H',
         long,
         env = "AUTOSAVER_HOME",
-        help_heading = "Profile Options"
+        help_heading = "Profile Options",
+        global = true
     )]
     pub home: Option<PathBuf>,
 
@@ -51,7 +54,8 @@ pub struct Cli {
         short = 'R',
         long,
         env = "AUTOSAVER_ROOT",
-        help_heading = "Profile Options"
+        help_heading = "Profile Options",
+        global = true
     )]
     pub root: Option<PathBuf>,
 
