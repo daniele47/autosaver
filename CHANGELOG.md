@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented here
 
+## v2.18.2
+
+### Patches
+
+- clear search now skips duplicates that can come to be through symlinks
+
 ## v2.18.1
 
 ### Changes

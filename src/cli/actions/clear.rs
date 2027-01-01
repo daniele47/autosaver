@@ -1,4 +1,4 @@
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashSet};
 
 use indexmap::{IndexMap, map::Entry};
 
@@ -45,6 +45,7 @@ impl Cli {
                 let backup_dir = &ctx.paths[&Paths::Backup];
                 let root_dir = &ctx.paths[&Paths::Root];
                 let mut entries = IndexMap::new();
+                let mut found_files = HashSet::new();
 
                 // traverse all leaf profiles
                 ctx.profiles.traverse(
@@ -81,6 +82,9 @@ impl Cli {
                         } else {
                             continue;
                         };
+                        if found_files.contains(&file) {
+                            continue;
+                        }
                         if let Some(ignored) = entries.get(&file) {
                             if *ignored {
                                 let relpath = file.to_rel(root_dir)?;
@@ -120,6 +124,7 @@ impl Cli {
                                 )?;
                             }
                         }
+                        found_files.insert(file);
                     }
                 }
 
