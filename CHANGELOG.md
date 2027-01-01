@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented here
 
+## v2.18.1
+
+### Changes
+
+- make prompt options global
+
 ## v2.18.0
 
 ### Features

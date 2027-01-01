@@ -19,39 +19,60 @@ pub struct Cli {
     pub cmd: CliCmd,
 
     /// Specify which profile to use
-    #[arg(short = 'p', long, env = "AUTOSAVER_PROFILE", value_delimiter = ' ')]
+    #[arg(
+        short = 'p',
+        long,
+        env = "AUTOSAVER_PROFILE",
+        value_delimiter = ' ',
+        help_heading = "Profile Options"
+    )]
     pub profile: Vec<RelPathStr>,
 
     /// Specify profiles to exclude
-    #[arg(short = 'e', long, value_name = "PROFILE")]
+    #[arg(
+        short = 'e',
+        long,
+        value_name = "PROFILE",
+        help_heading = "Profile Options"
+    )]
     pub exclude: Vec<RelPathStr>,
 
     /// Specify a different home directory to use
-    #[arg(short = 'H', long, env = "AUTOSAVER_HOME")]
+    #[arg(
+        short = 'H',
+        long,
+        env = "AUTOSAVER_HOME",
+        help_heading = "Profile Options"
+    )]
     pub home: Option<PathBuf>,
 
     /// Specify a different root directory to use
-    #[arg(short = 'R', long, env = "AUTOSAVER_ROOT")]
+    #[arg(
+        short = 'R',
+        long,
+        env = "AUTOSAVER_ROOT",
+        help_heading = "Profile Options"
+    )]
     pub root: Option<PathBuf>,
 
     /// Get prompted for each profile before executing it
-    #[arg(short = 'c', long)]
+    #[arg(short = 'c', long, help_heading = "Profile Options")]
     pub choice: bool,
 
     /// Auto answer to all prompts with the specified answers
-    #[arg(short = 'a', long, help_heading = "Prompt Options")]
+    #[arg(short = 'a', long, help_heading = "Prompt Options", global = true)]
     pub auto_answers: Option<String>,
 
     /// Auto-answer yes to all prompts
-    #[arg(short = 'y', long, conflicts_with_all = ["assume_no", "dry_run"], help_heading = "Prompt Options")]
+    #[arg(short = 'y', long, conflicts_with_all = ["assume_no", "dry_run"], help_heading = "Prompt Options", global = true)]
     pub assume_yes: bool,
 
     /// Auto-answer no to all prompts
-    #[arg(short = 'n', long, conflicts_with_all = ["dry_run", "assume_yes"], help_heading = "Prompt Options")]
+    #[arg(short = 'n', long, conflicts_with_all = ["dry_run", "assume_yes"], help_heading = "Prompt Options", global = true)]
     pub assume_no: bool,
 
     /// Skip all prompts and checks entirely
-    #[arg(short = 'd', long, conflicts_with_all = ["assume_no", "assume_yes"], help_heading = "Prompt Options")]
+    #[arg(short = 'N', long, conflicts_with_all = ["assume_no", "assume_yes"], help_heading = "Prompt Options", global = true)]
     pub dry_run: bool,
 }
 
