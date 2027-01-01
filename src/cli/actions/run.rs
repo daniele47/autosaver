@@ -75,7 +75,7 @@ impl Cli {
                                 }
 
                                 // output path
-                                let relpath = path.to_rel(run_dir)?;
+                                let relpath = path.to_rel(&this_run_dir)?;
                                 Self::output_path(&relpath, ctx.col.output_path);
 
                                 // prompt user
