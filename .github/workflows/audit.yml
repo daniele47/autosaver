@@ -1,0 +1,32 @@
+# simple automatic security audit scheduled action
+
+name: Security Audit
+
+on:
+  schedule:
+    # First day of every month, at midnight UTC
+    - cron: "0 0 1 * *"
+
+  # Allow manual execution from GitHub Actions
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Audit Rust dependencies
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install cargo-audit
+        run: cargo install cargo-audit
+
+      - name: Run security audit
+        run: cargo audit --deny warnings
