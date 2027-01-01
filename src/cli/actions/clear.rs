@@ -132,14 +132,11 @@ impl Cli {
                     dir.find(|ctx| {
                         if ctx.entry.file_type().is_ok_and(|f| f.is_symlink()) {
                             if let Ok(metadata) = ctx.path.path().metadata() {
-                                if metadata.is_file() {
-                                    if paths.contains(&ctx.path) {
-                                        return Ok(true);
-                                    }
-                                } else if metadata.is_dir() {
-                                    if paths.iter().any(|p| p.path().starts_with(ctx.path.path())) {
-                                        return Ok(true);
-                                    }
+                                let has = |p: &AbsPathStr| p.path().starts_with(ctx.path.path());
+                                if (metadata.is_file() && paths.contains(&ctx.path))
+                                    || (metadata.is_dir() && paths.iter().any(has))
+                                {
+                                    return Ok(true);
                                 }
                             }
                             files.push(ctx.path);
