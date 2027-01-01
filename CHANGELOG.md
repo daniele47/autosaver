@@ -8,6 +8,7 @@ All notable changes to this project will be documented here
 
 - renamed `clear` subcommand to `clean`
 - `run` action now show the path relative to the resource dir, not to the run dir
+- `-c` to conferm profiles changed to `-C`
 
 ## v2.18.2
 

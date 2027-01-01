@@ -60,7 +60,7 @@ pub struct Cli {
     pub root: Option<PathBuf>,
 
     /// Get prompted for each profile before executing it
-    #[arg(short = 'c', long, help_heading = "Profile Options")]
+    #[arg(short = 'C', long, help_heading = "Profile Options")]
     pub choice: bool,
 
     /// Auto answer to all prompts with the specified answers
