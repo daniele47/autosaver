@@ -112,16 +112,12 @@ impl Cli {
                                     continue;
                                 }
                                 Self::output_path(cleanup, ctx.col.output_cleanup);
-                                let is_symlink = abs_cleanup
-                                    .path()
-                                    .symlink_metadata()
-                                    .is_ok_and(|d| d.is_symlink());
                                 if !allow_purge {
                                     warning!(
                                         "{} flag is required to cleanup files",
                                         Self::PURGE_FLAG
                                     );
-                                } else if !allow_symlinks && is_symlink {
+                                } else if !allow_symlinks && abs_cleanup.is_symlink() {
                                     warning!(
                                         "{} flag is required to cleanup symlink files",
                                         Self::SYMLINK_FLAG
@@ -216,9 +212,7 @@ impl Cli {
                                 {
                                     path_printed = true;
                                     Self::output_path(&path, ctx.col.output_path);
-                                    if !act_delsymlinks.allow_symlink
-                                        && original_file.path().symlink_metadata()?.is_symlink()
-                                    {
+                                    if !act_delsymlinks.allow_symlink && original_file.is_symlink() {
                                         warning!(
                                             "{} flag is required to delete \
                                         symlink in home directory",
@@ -239,9 +233,7 @@ impl Cli {
                                     if !path_printed {
                                         Self::output_path(&path, ctx.col.output_path);
                                     }
-                                    if !act_delsymlinks.allow_symlink
-                                        && backup_file.path().symlink_metadata()?.is_symlink()
-                                    {
+                                    if !act_delsymlinks.allow_symlink && backup_file.is_symlink() {
                                         warning!(
                                             "{} flag is required to delete \
                                          symlink in backup directory",
@@ -284,9 +276,7 @@ impl Cli {
                                                 files in home directory",
                                                 Self::PURGE_FLAG
                                             );
-                                        } else if !act_delsymlinks.allow_symlink
-                                            && p1.path().symlink_metadata()?.is_symlink()
-                                        {
+                                        } else if !act_delsymlinks.allow_symlink && p1.is_symlink() {
                                             warning!(
                                                 "{} flag is required to delete \
                                                 symlinks in home directory",
@@ -320,9 +310,7 @@ impl Cli {
                                                 files in backup directory",
                                                 Self::PURGE_FLAG
                                             );
-                                        } else if !act_delsymlinks.allow_symlink
-                                            && p1.path().symlink_metadata()?.is_symlink()
-                                        {
+                                        } else if !act_delsymlinks.allow_symlink && p1.is_symlink() {
                                             warning!(
                                                 "{} flag is required to delete \
                                                 symlinks in backup directory",

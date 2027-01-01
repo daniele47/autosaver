@@ -120,7 +120,7 @@ impl AbsPathStr {
         }
 
         // purge symlink
-        if self.path().symlink_metadata().is_ok_and(|f| f.is_symlink()) {
+        if self.is_symlink() {
             fs::remove_file(self.path()).with_context(|| {
                 let p = self.display();
                 format!("Could not delete symlink: '{p}'")

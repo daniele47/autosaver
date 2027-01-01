@@ -81,6 +81,10 @@ impl AbsPathStr {
     pub fn is_dir(&self) -> bool {
         self.path().is_dir()
     }
+
+    pub fn is_symlink(&self) -> bool {
+        self.path().is_symlink()
+    }
 }
 
 impl TryFrom<PathStr> for AbsPathStr {
