@@ -42,7 +42,7 @@ fn resolve<'a>(
 impl Cli {
     pub fn action_clear(&self, ctx: &CliContext) -> anyhow::Result<()> {
         match &self.cmd {
-            CliCmd::Clear { act_delsymlinks } => {
+            CliCmd::Clean { act_delsymlinks } => {
                 let run_dir = &ctx.paths[&Paths::Run];
                 let backup_dir = &ctx.paths[&Paths::Backup];
                 let root_dir = &ctx.paths[&Paths::Root];

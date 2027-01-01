@@ -143,7 +143,7 @@ pub enum CliCmd {
         show_id: bool,
     },
     /// Clear untracked files in backup directory
-    Clear {
+    Clean {
         #[command(flatten)]
         act_delsymlinks: CliActDelSymlinks,
     },

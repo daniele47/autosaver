@@ -2,12 +2,18 @@
 
 All notable changes to this project will be documented here
 
+## v2.18.3
+
+### Changes
+
+- renamed `clear` subcommand to `clean`
+
 ## v2.18.2
 
 ### Patches
 
-- clear search now skips duplicates that can come to be through symlinks
-- more powerful clear command, now handles untracked symlinks better
+- `clear` search now skips duplicates that can come to be through symlinks
+- more powerful `clear` command, now handles untracked symlinks better
 
 ## v2.18.1
 

@@ -42,7 +42,7 @@ impl Cli {
             | CliCmd::Delete { .. } => self.action_backup(&ctx),
             CliCmd::Run { .. } => self.action_run(&ctx),
             CliCmd::Tree { .. } => self.action_tree(&ctx),
-            CliCmd::Clear { .. } => self.action_clear(&ctx),
+            CliCmd::Clean { .. } => self.action_clear(&ctx),
             CliCmd::Preset { .. } => self.action_preset(&ctx),
         }
     }
