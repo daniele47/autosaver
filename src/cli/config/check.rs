@@ -10,8 +10,8 @@ impl CliContext {
 
         for dir in [run_dir, backup_dir] {
             dir.find(|f| {
-                if f.entry.file_type().is_ok_and(|f| f.is_symlink()) {
-                    if let Ok(canon_path) = f.path.canonicalize()
+                if f.entry.file_type().is_ok_and(|f| f.is_symlink())
+                    && let Ok(canon_path) = f.path.canonicalize()
                         && !canon_path.path().starts_with(root_dir.path())
                     {
                         let msg = "Symlink inside a resource directory points \
@@ -21,7 +21,6 @@ impl CliContext {
                         let to = canon_path.display();
                         bail!("{msg} '{from}' -> '{to}'");
                     }
-                }
                 Ok(true)
             })?;
         }
